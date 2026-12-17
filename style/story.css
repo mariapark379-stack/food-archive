@@ -1,0 +1,70 @@
+/* 스크롤 이야기: 장 이동 점, 섹션 패널, 차트, 결말 집계 */
+/* ── chapter dots ── */
+#chapters{right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+#chapters button{display:flex;align-items:center;gap:10px;font-size:12px;color:#999}
+#chapters button i{width:8px;height:8px;border-radius:50%;background:#ccc;transition:transform .2s,background .2s}
+#chapters button span{opacity:0;transition:opacity .2s}
+#chapters:hover button span,#chapters button[aria-current=true] span{opacity:1}
+#chapters button[aria-current=true]{color:#1f1f1f}
+#chapters button[aria-current=true] i{background:#1f1f1f;transform:scale(1.4)}
+
+/* ── story scroll ── */
+#story{position:relative;z-index:2;pointer-events:none}
+.step{position:relative}
+.panel{position:fixed;inset:0;display:flex;align-items:center;padding:0 0 0 32px;visibility:hidden;transition:visibility 0s .3s}
+.step.active .panel{visibility:visible;transition:none}
+.step .card{opacity:0;transform:scale(.94);transition:opacity .28s ease,transform .28s ease}
+.step.active .card{opacity:1;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.35,.4,1)}
+.step:not(.active) .card{pointer-events:none!important}
+#whiteout{position:fixed;inset:0;z-index:1;pointer-events:none}
+.card{pointer-events:auto;width:min(400px,calc(100vw - 64px));background:#ffffffeb;backdrop-filter:blur(8px);border-radius:16px;padding:26px 28px;box-shadow:0 8px 40px #0000000d}
+.card .eyebrow{font-size:12px;letter-spacing:.08em;color:#888;margin-bottom:8px}
+.card h2{margin:0 0 12px;font-size:25px;line-height:1.3;letter-spacing:-.03em;font-weight:600}
+.card p{margin:0 0 10px;color:#444}
+.card .muted{color:#999;font-size:12.5px}
+.dash{display:inline-block;position:relative;top:-.12em}
+.sub{display:none}.sub.on{display:block;animation:fadeup .5s ease both}
+@keyframes fadeup{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.intro .panel{justify-content:center;align-items:flex-start;padding:24vh 0 0}
+.intro .card{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 10px 40px rgba(0,0,0,.06);border-radius:22px;padding:36px 44px 30px;text-align:center;width:min(720px,90vw);pointer-events:none}
+.intro h2{font-size:clamp(28px,4vw,46px);font-weight:500;letter-spacing:-.045em;line-height:1.3}
+.intro .hint{margin-top:22px;font-size:13px;color:#777;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+#introCaption{position:fixed;left:50%;top:84%;transform:translateX(-50%);text-align:center;font-size:15px;color:#444;z-index:3;transition:opacity .4s;pointer-events:none;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:14px;padding:12px 22px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+#introCaption:empty{display:none}
+#introCaption b{color:#1f1f1f}
+.legendrow{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 4px;font-size:12.5px;color:#555}
+.legendrow span{display:inline-flex;align-items:center;gap:5px}
+.legendrow i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.verdict{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:#1f1f1f;color:#fff;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:13px;margin:10px 0}
+.facts dt{color:#888}.facts dd{margin:0}
+svg.chart{display:block;width:100%;height:auto;margin:6px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;max-height:210px;overflow:auto}
+.chips button{border:1px solid #d4d4d4;border-radius:20px;padding:4px 11px;font-size:13px;background:#fff;display:inline-flex;align-items:center;gap:6px}
+.chips button i{width:8px;height:8px;border-radius:50%}
+.chips button[aria-pressed=true]{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
+.chips button.nodata{color:#aaa}
+#hud{left:32px;bottom:28px;font-variant-numeric:tabular-nums;transition:opacity .3s;pointer-events:none}
+#hud .m{font-size:46px;font-weight:300;letter-spacing:-.04em;line-height:1}
+#hud .c{font-size:13px;color:#777;margin-top:4px}
+#endcount{display:flex;gap:18px;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+#endcount div{font-size:12px;color:#888}
+#endcount b{display:block;font-size:26px;font-weight:500;color:#1f1f1f;letter-spacing:-.03em}
+.big{font-size:22px!important;font-weight:600;color:#1f1f1f!important;letter-spacing:-.03em;line-height:1.4}
+.cta{display:inline-block;margin-top:8px;background:#1f1f1f;color:#fff;border-radius:24px;padding:11px 20px;font-size:15px}
+.cta:hover{background:#000}
+.notes{margin-top:10px;border-top:1px solid #eee;padding-top:8px;font-size:12.5px}
+.notes-h{font-size:11px;color:#888;letter-spacing:.06em;margin-bottom:4px}
+.notes p{margin:0 0 8px;color:#444}.notes a{color:#1f1f1f}.notes span{color:#999;font-size:11.5px}
+
+/* 시작 화면 하단 개인정보·출처 안내 */
+#privacy{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;margin:0;width:min(760px,calc(100vw - 48px));text-align:center;font-size:11.5px;line-height:1.6;color:#8a8a8a;pointer-events:none;transition:opacity .4s}
+#privacy.off{opacity:0}
+body.explore #privacy{display:none}
+
+/* 그래프 범례 */
+.chart-legend{display:flex;gap:14px;font-size:11px;color:#888;margin:-2px 0 6px}
+.chart-legend span{display:inline-flex;align-items:center;gap:5px}
+.chart-legend .ln{width:14px;height:0;border-top:1.5px solid #555;display:inline-block}
+.chart-legend .sq{width:7px;height:7px;background:#999;border-radius:1px;display:inline-block}
