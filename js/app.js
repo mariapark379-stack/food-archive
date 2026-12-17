@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 export function startApp(T, RoundedBoxGeometry, D){
 const {CATS,catOf,MONTHS,ym,FLAVORS,BUNDLE,orders,INTERVAL,SHOWN,useOf,USE_LABEL,isProv,anyProvisional,inIv,ivLabel,KEYWORDS,kwInfo,trendLines,TEX,CASES,checkInfo}=D;
 const {chart,kwSummary}=makeCharts(D);
-if(!anyProvisional) $('prov').hidden=true;
+if($('prov')) $('prov').hidden=!anyProvisional;
 
 /* ════════════ SCENE ════════════ */
 const host=$('scene');
